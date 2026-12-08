@@ -26,11 +26,11 @@ Open your acquisition from **Image import**. The default output folder is `Image
 
 ## Try the bundled puppy dataset
 
-1. In **Image import**, choose [puppy-grid.ome.tiff](examples/puppy-grid.ome.tiff) and click **Import selected**. The file contains nine 8-bit grayscale tiles, one per OME series.
+1. In **Image import**, choose [puppy-grid-50x58.ome.tiff](examples/puppy-grid-50x58.ome.tiff) and click **Import selected**. The file contains 210 overlapping 8-bit grayscale tiles, each 50 × 58 pixels, one per OME series.
 2. In **Grid setup**, keep **OME stage positions** with both stage axes inverted. Open **Preview** to see the puppy assembled. The example uses simulated stage coordinates and a scale of 1 µm per pixel for placement.
-3. In **Output & run**, choose a results folder and click **Run stitch**. With all nine tiles, the output reproduces the original 500 × 603-pixel image.
+3. In **Output & run**, choose a results folder and click **Run stitch**. With all tiles included, the output reproduces the original 500 × 603-pixel image.
 
-To try manual placement, choose **Acquisition grid** with **3 columns**, **3 rows**, **Snake by rows** and **Top left**. Each tile is 200 × 233 pixels. Set **X overlap** to **25%** (50 pixels) and **Y overlap** to **20.6%** (48 pixels).
+To try manual placement, choose **Acquisition grid** with **15 columns**, **14 rows**, **Snake by rows** and **Top left**. Set **X overlap** to **35.71%** and **Y overlap** to **27.72%**. Neighbouring tiles share 17–18 pixels horizontally and 16–17 pixels vertically.
 
 ## Stitch an acquisition
 
