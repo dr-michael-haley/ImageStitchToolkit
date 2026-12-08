@@ -468,4 +468,8 @@ async function start() {
   status("Ready");
   await pollRun();
 }
+const helpTutorials = $("helpTutorials");
+helpTutorials.onclick = event => {
+  if (event.target.closest("a")) helpTutorials.hidePopover();
+};
 start().catch(error => { $("sessionMode").textContent = "Workstation unavailable"; status(error.message); });

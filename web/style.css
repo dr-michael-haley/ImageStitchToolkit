@@ -83,12 +83,13 @@ dl {
   margin: 0;
 }
 .mast {
+  --mast-inset: 16px;
   flex: none;
   min-height: 46px;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 0 16px;
+  padding: 0 var(--mast-inset);
   border-bottom: 1px solid var(--line);
   background: #182326;
 }
@@ -124,6 +125,62 @@ footer,
 .file-actions button {
   min-height: 30px;
   padding: 4px 9px;
+}
+.help-toggle {
+  anchor-name: --help-toggle;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-light);
+  background: var(--selection);
+  border-color: var(--selection-border);
+}
+.help-toggle:hover:enabled,
+.help-menu:has(:popover-open) .help-toggle {
+  background: #593039;
+}
+.help-toggle .tool-icon {
+  width: 12px;
+  height: 12px;
+  transform: rotate(90deg);
+}
+.help-menu:has(:popover-open) .help-toggle .tool-icon {
+  transform: rotate(-90deg);
+}
+#helpTutorials {
+  inset: 46px var(--mast-inset) auto auto;
+  top: anchor(--help-toggle bottom, 46px);
+  margin: 5px 0 0;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--mast-inset));
+  padding: 6px;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+}
+#helpTutorials h2 {
+  padding: 4px 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+#helpTutorials a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 8px;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: 3px;
+}
+#helpTutorials a:is(:hover, :focus-visible) {
+  background: #28393b;
+  text-decoration: underline;
+}
+#helpTutorials a:focus-visible {
+  outline: 2px solid var(--accent);
 }
 .editor-layout {
   display: grid;

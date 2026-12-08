@@ -1177,9 +1177,9 @@
 }
 @media (max-width: 650px) {
   .mast {
+    --mast-inset: 10px;
     gap: 8px;
     min-height: 44px;
-    padding: 0 10px;
   }
   .file-actions button {
     min-height: 32px;

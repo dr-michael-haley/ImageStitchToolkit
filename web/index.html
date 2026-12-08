@@ -6,8 +6,8 @@
     <meta name="color-scheme" content="dark">
     <title>ImageStitchToolkit</title>
     <link rel="icon" type="image/x-icon" href="imagestitch.ico">
-    <link rel="stylesheet" href="style.css?v=region1">
-    <link rel="stylesheet" href="experiment.css?v=import2">
+    <link rel="stylesheet" href="style.css?v=help1">
+    <link rel="stylesheet" href="experiment.css?v=help1">
     <link rel="stylesheet" href="stitch.css?v=region1">
     <script defer src="vendor/ag-grid-community-36.3.0.min.js"></script>
     <script defer src="vendor/openseadragon.min.js"></script>
@@ -18,7 +18,7 @@
     <script defer src="tile-sequence.js?v=region1"></script>
     <script defer src="grid-diagram.js?v=region1"></script>
     <script defer src="overview-selection.js?v=region1"></script>
-    <script defer src="app.js?v=sessions1"></script>
+    <script defer src="app.js?v=help1"></script>
   </head>
   <body>
     <svg
@@ -48,6 +48,9 @@
       </symbol>
       <symbol id="icon-chevron" viewBox="0 0 24 24">
         <path d="m9 5 7 7-7 7" />
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6m0-6L10 14m0-9H5v14h14v-5" />
       </symbol>
       <symbol id="icon-folder" viewBox="0 0 24 24">
         <path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7z" />
@@ -94,9 +97,23 @@
         <button role="tab" id="tab-output" aria-controls="step-output" aria-selected="false" tabindex="-1"><span>4</span> Output &amp; run</button>
       </nav>
       <select id="stepPicker" aria-label="Workflow step"></select>
-      <nav class="file-actions" aria-label="Job files">
+      <nav class="file-actions" aria-label="Job files and help">
         <button id="loadJob" aria-label="Open job">Open<span class="file-kind"> job</span></button>
         <button id="saveJob" aria-label="Save job" disabled>Save<span class="file-kind"> job</span></button>
+        <div class="help-menu">
+          <button type="button" class="help-toggle" popovertarget="helpTutorials">
+            Help
+            <svg class="tool-icon" aria-hidden="true"><use href="#icon-chevron" /></svg>
+          </button>
+          <div id="helpTutorials" popover="auto" aria-labelledby="helpTutorialsHeading">
+            <h2 id="helpTutorialsHeading">Tutorials</h2>
+            <a href="https://guidejar.com/guides/7c67d6e7-28e3-4e65-beb3-fcfb8d7f2969"
+               target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">
+              Stitch an image grid into a mosaic
+              <svg class="tool-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+            </a>
+          </div>
+        </div>
       </nav>
       <input type="file" accept=".json" id="jobFile" hidden>
     </header>
