@@ -1,0 +1,1251 @@
+.workflow {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  min-width: 0;
+}
+.browser-filters,
+.import-tools,
+.import-footer {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+}
+.browser-filters {
+  padding: 12px 16px 0;
+}
+.browser-filters label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  min-width: 0;
+  margin: 0;
+}
+.browser-filters label:first-child {
+  flex: 2;
+}
+.browser-filters label:last-child {
+  flex: 1;
+}
+.browser-filters select {
+  min-width: 0;
+  width: 100%;
+  padding: 4px 7px;
+}
+.job-marked {
+  border-inline-start: 4px solid var(--job-colour);
+}
+.job-context {
+  padding-inline-start: 12px;
+}
+.assigned-slide {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.registration-settings {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.registration-settings .settings-section {
+  padding: 12px 16px;
+}
+.registration-settings .settings-section h2 {
+  margin: 0 0 8px;
+}
+.registration-settings .settings-section label {
+  margin: 0;
+}
+.registration-settings h2 label {
+  font: inherit;
+  color: inherit;
+}
+.registration-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 8px 12px;
+}
+.registration-fields label {
+  min-width: 0;
+}
+.registration-note,
+.import-sources p,
+.library-other-inputs span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.registration-note {
+  margin: 7px 0 0;
+}
+.registration-note + .registration-fields {
+  margin-top: 10px;
+}
+.stage-number {
+  color: var(--accent-light);
+  font-size: 1.125em;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+#editorModel {
+  margin-bottom: 12px;
+}
+#globalRunLabel.job-marked,
+#globalPreviewLabel.job-marked,
+.run-row.job-marked {
+  padding-inline-start: 9px;
+}
+#libraryImport {
+  padding: 16px;
+}
+#libraryImport > p,
+#libraryImport details label {
+  margin-bottom: 8px;
+}
+.import-intro {
+  margin: 0 0 16px;
+}
+.storage-help,
+.review-help {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+#importStorageSlot #sharedStorage {
+  margin: 16px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+.import-sources {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 16px;
+}
+.import-sources button {
+  text-align: start;
+}
+#pathEntry {
+  margin-top: 16px;
+}
+#libraryImport .scanner-details {
+  margin-top: 4px;
+}
+.import-sources .scanner-details p {
+  margin-top: 6px;
+}
+.import-sources p {
+  margin: 0;
+}
+#libraryImport {
+  container-type: inline-size;
+}
+@container (max-width: 440px) {
+  .import-sources {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .import-sources p + button {
+    margin-top: 8px;
+  }
+  .import-sources button {
+    justify-self: start;
+  }
+}
+#libraryImport p,
+#libraryImport details label {
+  font-size: 13px;
+  line-height: 1.45;
+}
+#libraryImport details label {
+  display: block;
+  margin-top: 8px;
+}
+#libraryHeading + span {
+  margin-right: auto;
+}
+.library-other-inputs,
+.library-curation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.library-other-inputs {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.library-curation {
+  padding: 0 16px 10px;
+  justify-content: space-between;
+}
+.library-curation span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.library-view-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin: 0;
+}
+.library-curation .actions,
+.library-curation .muted,
+.setup-heading .muted {
+  margin: 0;
+}
+.library-view-label select {
+  max-width: 100%;
+  padding: 4px 6px;
+}
+.library-notice {
+  font-size: 13px;
+  padding: 0 16px 12px;
+  color: var(--accent-light);
+}
+.library-notice button {
+  margin-inline-start: 8px;
+}
+@media (max-width: 450px) {
+  .library-tools {
+    flex-wrap: wrap;
+  }
+  .library-tools input {
+    flex-basis: 140px;
+  }
+  #libraryHeading + span {
+    font-size: 12px;
+  }
+}
+#importReview {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+#importBrowse {
+  padding: 8px 0;
+}
+#importSearch,
+#sourcePaths {
+  background: var(--ink);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 7px 9px;
+  font: inherit;
+}
+#previewHeading.job-marked {
+  padding-inline-start: 10px;
+}
+.import-tools,
+.import-footer {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.import-tools input {
+  min-width: 120px;
+  flex: 1;
+}
+.import-footer {
+  justify-content: space-between;
+  font-size: 13px;
+}
+#importFiles {
+  height: min(var(--row-fit, 228px), clamp(160px, 34vh, 360px));
+  margin: 8px 0;
+  border: 1px solid var(--line);
+}
+.file-description {
+  display: grid;
+  align-content: center;
+  line-height: 18px;
+  height: 100%;
+}
+.file-description strong,
+.file-description small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file-description small {
+  color: var(--muted);
+}
+#analysisActivity {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 70%;
+  gap: 12px;
+}
+#analysisActivity > div {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+#analysisActivity progress {
+  width: 54px;
+  height: 6px;
+  flex: none;
+  accent-color: var(--accent-light);
+}
+#analysisActivity button {
+  flex: none;
+  min-height: 24px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+#globalRunLabel,
+#globalPreviewLabel {
+  min-width: 0;
+  max-height: 3.5em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  color: #d5e3df;
+}
+#runPercent {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.workflow-tabs {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  align-items: stretch;
+  gap: 1px;
+  min-width: 0;
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 8px;
+}
+.workflow-tabs button {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  background: transparent;
+  white-space: nowrap;
+  padding: 3px 11px 1px;
+}
+.workflow-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: #f5f3eb;
+  background: var(--selection);
+}
+.workflow-tabs button:focus-visible {
+  outline-offset: -3px;
+}
+.workflow-tabs button span {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin-right: 3px;
+}
+.workflow-tabs button[aria-selected="true"] span {
+  color: var(--accent-light);
+}
+#stepPicker {
+  display: none;
+  color: var(--accent-light);
+  font-weight: 650;
+}
+#stepPicker option {
+  color: #e5eeec;
+  font-weight: 400;
+}
+.workflow-page {
+  max-width: 1400px;
+  margin: auto;
+  padding: 12px clamp(12px, 1.5vw, 24px) 22px;
+}
+.page-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.page-tools p {
+  margin: 0;
+}
+.page-heading,
+.job-heading,
+.step-actions,
+.directory-field,
+.run-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.page-heading,
+.job-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.page-heading {
+  margin-bottom: 10px;
+}
+.step-actions {
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.queue-job,
+.settings-section,
+.run-report,
+.setup-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.job-heading h3,
+.crop-text strong,
+.run-row,
+.settings-section {
+  overflow-wrap: anywhere;
+}
+#step-slides,
+#step-jobs {
+  max-width: 1700px;
+}
+.import-layout,
+.jobs-layout {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+.import-layout {
+  grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.65fr);
+}
+.jobs-layout {
+  grid-template-columns: minmax(310px, 0.85fr) minmax(0, 1.5fr);
+}
+#step-slides .jobs-only,
+#step-slides .ag-row-drag,
+#libraryTrayToggle,
+#step-jobs .import-only,
+#step-jobs .library-curation .actions,
+#step-jobs #libraryNotice {
+  display: none;
+}
+#jobsLibrarySlot {
+  position: sticky;
+  top: 10px;
+  min-width: 0;
+}
+#importLibrarySlot {
+  min-width: 0;
+}
+#libraryFiltersPanel {
+  padding: 0 16px 10px;
+}
+#libraryFiltersPanel .browser-filters {
+  padding: 0 0 8px;
+}
+#libraryFiltersPanel .library-view-label {
+  width: fit-content;
+}
+#libraryFilterButton[aria-expanded="true"] {
+  border-color: var(--accent-light);
+}
+#libraryFilterButton.active-filters {
+  color: var(--accent-light);
+}
+.icon-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.tool-icon {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.jobs-toolbar,
+.plan-panel .setup-heading,
+.round-heading,
+.round-head,
+.assign-zone,
+.link-well,
+.owner-files li,
+.owner-files label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.jobs-toolbar {
+  padding: 0 0 0 10px;
+  margin: 0 0 12px;
+  flex-wrap: wrap;
+}
+.jobs-toolbar > label,
+.plan-mode,
+.owner-files label {
+  margin: 0;
+}
+#builderJob {
+  width: min(250px, 35vw);
+  min-width: 0;
+}
+#builderJob:disabled {
+  opacity: 1;
+  appearance: none;
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  width: auto;
+}
+#builderRegistration {
+  margin-inline-start: auto;
+}
+.job-menu {
+  position: relative;
+}
+.job-menu summary,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  width: 30px;
+  min-height: 30px;
+  padding: 3px;
+  background: transparent;
+}
+.job-menu summary::-webkit-details-marker {
+  display: none;
+}
+.job-menu summary:hover,
+.job-menu[open] > summary,
+.icon-button:hover:enabled {
+  background: #28393b;
+  color: var(--accent-light);
+}
+.job-menu summary:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 1px;
+}
+.job-menu-content {
+  position: absolute;
+  top: calc(100% + 3px);
+  right: 0;
+  z-index: 6;
+  display: grid;
+  gap: 3px;
+  padding: 6px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  border: 1px solid #506561;
+  border-radius: 5px;
+  background: var(--panel);
+  box-shadow: 0 6px 18px #060e1180;
+}
+#jobOptions .job-menu-content {
+  width: 255px;
+  padding: 12px;
+}
+.job-menu-content > button {
+  text-align: left;
+  background: transparent;
+  border: 0;
+  min-height: 30px;
+}
+#jobOptions label {
+  margin: 0 0 6px;
+}
+#builderName {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 6px;
+  color: inherit;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+#jobOptions .preset-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#jobOptions .muted {
+  margin: 0 0 6px;
+}
+.setup-panel.plan-panel {
+  overflow: visible;
+}
+.plan-panel .setup-heading {
+  flex-wrap: wrap;
+}
+.plan-mode {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.plan-body {
+  padding: 14px 16px;
+}
+.plan-body h3 {
+  font-size: 14px;
+  margin: 0;
+}
+.preview-panel {
+  min-width: 0;
+}
+.preview-pair {
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+}
+.preview-controls,
+.preview-blend {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.preview-controls label {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+.preview-controls button {
+  flex: 0 0 auto;
+  min-height: 34px;
+}
+.preview-scope-note,
+#previewState,
+#residual {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.preview-scope-note,
+#previewState {
+  margin: 12px 0 0;
+}
+.preview-blend {
+  margin-top: 12px;
+  align-items: center;
+}
+.preview-blend label {
+  margin: 0;
+}
+.preview-blend input {
+  flex: 1 1 90px;
+  min-width: 0;
+  accent-color: var(--accent-light);
+}
+.preview-blend output {
+  min-width: 4ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+#linkHelp {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.reference-owner > h3 {
+  margin: 0 0 8px;
+}
+.round-heading {
+  margin: 18px 0 8px;
+}
+.round-heading .muted {
+  margin: 0;
+}
+#roundList,
+.owner-files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#roundList > li {
+  position: relative;
+  padding: 9px 0 12px;
+  border-top: 1px solid var(--line);
+}
+.round-head {
+  gap: 10px;
+}
+.round-head .thumb {
+  width: 52px;
+  height: 40px;
+}
+.round-description {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+.round-description small,
+.match-destination,
+.assign-zone,
+.link-well,
+.owner-files {
+  font-size: 12px;
+  color: var(--muted);
+}
+.round-description strong,
+.linked-name {
+  color: inherit;
+  font-size: 14px;
+}
+.round-grip {
+  cursor: grab;
+  flex: none;
+}
+.round-grip:active {
+  cursor: grabbing;
+}
+.round-menu {
+  align-self: center;
+}
+.assign-zone {
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px dashed #66807e;
+  border-radius: 4px;
+  background: var(--ink);
+  flex-wrap: wrap;
+}
+.assign-zone button,
+.assign-linked {
+  min-height: 28px;
+  padding: 3px 9px;
+}
+.assign-linked:disabled {
+  visibility: hidden;
+}
+#referenceImage {
+  min-width: 0;
+}
+#referenceDrop.filled {
+  border-style: solid;
+  border-color: var(--line);
+}
+.owner-links {
+  margin: 4px 0 0 38px;
+  padding-left: 12px;
+  border-inline-start: 1px solid #435954;
+}
+.reference-owner .owner-links {
+  margin-left: 16px;
+}
+.link-well {
+  min-height: 30px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.link-well .tool-icon,
+.owner-files .tool-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.assign-linked {
+  margin-left: auto;
+  font-size: 12px;
+  background: transparent;
+}
+.owner-files li {
+  min-height: 28px;
+  gap: 6px;
+}
+.linked-name {
+  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #d5e3df;
+}
+.owner-files label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.assign-zone.drag-over,
+.link-well.drag-over {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 1px;
+  background: #25413b;
+}
+#roundList > .insert-before {
+  box-shadow: inset 0 3px var(--accent-light);
+}
+#roundList > .insert-after {
+  box-shadow: inset 0 -3px var(--accent-light);
+}
+#builderStatus:not(:empty) {
+  margin-top: 9px;
+  color: var(--muted);
+}
+.setup-panel {
+  min-width: 0;
+  overflow: hidden;
+}
+.setup-heading,
+.library-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.setup-heading {
+  padding: 8px 16px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.setup-heading h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.setup-heading .muted,
+.setup-hint,
+#builderStatus,
+#labelsForm label {
+  font-size: 13px;
+}
+.library-tools {
+  padding: 12px 16px;
+}
+.library-tools input {
+  flex: 1;
+  min-width: 0;
+}
+.setup-panel input:not([type="checkbox"]),
+#labelsForm input {
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid #465b5e;
+  border-radius: 4px;
+  color: inherit;
+  background: var(--ink);
+  font: inherit;
+}
+.library-tools button {
+  flex: none;
+}
+.setup-grid {
+  width: 100%;
+}
+#libraryGrid {
+  height: min(var(--row-fit, 280px), clamp(280px, 47vh, 545px));
+}
+.setup-grid .ag-cell-wrapper {
+  width: 100%;
+  height: 100%;
+}
+.setup-grid .ag-cell-value {
+  min-width: 0;
+}
+.setup-grid .ag-row-drag {
+  cursor: grab;
+}
+.image-cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: 100%;
+}
+.image-cell .thumb {
+  width: 48px;
+  height: 38px;
+}
+.image-description {
+  min-width: 0;
+}
+.image-description strong,
+.image-description small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.image-description strong {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.image-description small {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--muted);
+}
+.setup-hint {
+  padding: 10px 16px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+#labelsForm label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+#labelsDialog {
+  width: min(460px, 94vw);
+}
+#labelsForm {
+  display: grid;
+  gap: 14px;
+}
+#labelsForm fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+}
+#channelAliases {
+  display: grid;
+  gap: 8px;
+  max-height: 42vh;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+#channelAliases label {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+#labelsForm .actions {
+  justify-content: end;
+}
+@media (max-width: 790px) {
+  #jobsLibrarySlot {
+    position: static;
+  }
+  #step-jobs #libraryTrayToggle {
+    display: inline-flex;
+    flex: none;
+  }
+  #libraryTrayToggle[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+  #step-jobs .tray-folded #libraryCollection {
+    display: none;
+  }
+  .jobs-layout,
+  .import-layout {
+    grid-template-columns: 1fr;
+  }
+  #libraryGrid {
+    height: min(var(--row-fit, 290px), 290px);
+  }
+}
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: #0b1214;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  border-radius: 3px;
+  width: 96px;
+  height: 66px;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thumb span {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+.queue-job {
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.job-heading {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.job-heading h3,
+.settings-section h2,
+.run-report h2 {
+  font-size: 16px;
+}
+.job-heading .actions {
+  flex-wrap: wrap;
+}
+.job-heading label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.job-heading input,
+.owner-files input,
+.preset-choice input {
+  accent-color: var(--accent-light);
+}
+.job-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+}
+.reference-crop,
+.moving-crops {
+  padding: 12px 16px;
+  min-width: 0;
+}
+.moving-crops {
+  border-left: 1px solid var(--line);
+}
+.crop-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.crop-row + .crop-row {
+  border-top: 1px solid var(--line);
+  margin-top: 9px;
+  padding-top: 9px;
+}
+.crop-row button {
+  margin-left: auto;
+}
+.crop-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.crop-text small,
+.job-state,
+.run-row span,
+#sessionMode {
+  font-size: 12px;
+  color: var(--muted);
+}
+.job-state.ready {
+  color: var(--accent-light);
+}
+.job-state.pending {
+  color: var(--amber);
+}
+.queue-empty {
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+  color: var(--muted);
+}
+.output-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px;
+  align-items: start;
+}
+.settings-section,
+.run-report {
+  padding: 16px 20px;
+}
+.settings-section h2 {
+  margin-bottom: 14px;
+}
+.settings-section label {
+  display: block;
+  margin: 10px 0 5px;
+}
+.settings-section :is(select, input[type="text"]) {
+  width: 100%;
+  display: block;
+  margin-top: 5px;
+  min-height: 34px;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 13px;
+  background: var(--ink);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.settings-section .check-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0;
+}
+#outputLevelChoices {
+  min-width: 0;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+#outputLevels {
+  max-height: 15rem;
+  overflow: auto;
+}
+#outputLevels .check-option {
+  margin: 7px 0;
+}
+.directory-field {
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-bottom: 7px;
+}
+.directory-field input[type="text"] {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+}
+.directory-field button {
+  flex: none;
+  white-space: nowrap;
+}
+.settings-section .job-progress {
+  overflow-wrap: anywhere;
+}
+.folder-open-message { color: var(--amber); overflow-wrap: anywhere; }
+.folder-open-message:empty { display: none; }
+.run-report {
+  margin-top: 16px;
+}
+.run-row {
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.run-report h2 {
+  margin-bottom: 10px;
+}
+.run-row span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .output-grid,
+  .job-body {
+    grid-template-columns: 1fr;
+  }
+  .moving-crops {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .job-heading .actions {
+    gap: 4px;
+  }
+  .crop-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .crop-text {
+    flex: 1;
+    min-width: 110px;
+  }
+}
+
+@media (max-width: 1220px) {
+  .file-kind {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .mast {
+    gap: 12px;
+  }
+  .workflow-tabs {
+    display: none;
+  }
+  #stepPicker {
+    display: block;
+    min-width: 0;
+    max-width: 19em;
+    min-height: 32px;
+  }
+}
+@media (max-width: 650px) {
+  .mast {
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+  .file-actions button {
+    min-height: 32px;
+  }
+  .statusbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 8px;
+    padding: 3px 10px;
+  }
+  .session-info {
+    max-width: 46vw;
+  }
+  #analysisActivity {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+  #analysisActivity > div {
+    max-width: 100%;
+  }
+  #analysisActivity progress {
+    width: 36px;
+  }
+}
+@media (max-width: 550px) {
+  .brand h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #stepPicker {
+    flex: 1;
+  }
+}
+
+@media (max-width: 550px) {
+  .plan-body {
+    padding: 10px;
+  }
+  .jobs-toolbar {
+    gap: 5px;
+    padding-left: 6px;
+  }
+  #builderJob {
+    flex: 1;
+    width: 120px;
+  }
+  #builderRegistration {
+    margin: 4px 0 0;
+    width: 100%;
+  }
+  #jobOptions .job-menu-content {
+    right: 0;
+  }
+  .plan-mode {
+    width: 100%;
+  }
+  .owner-links {
+    margin-left: 14px;
+  }
+  .round-head {
+    gap: 5px;
+  }
+}

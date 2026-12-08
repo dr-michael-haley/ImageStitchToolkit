@@ -1,0 +1,91 @@
+.grid-layout, .preview-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, .75fr) minmax(0, 1.5fr);
+  gap: 16px;
+  align-items: start;
+}
+.preview-layout { grid-template-columns: minmax(240px, .52fr) minmax(0, 1.7fr); }
+.panel-body { padding: 16px; }
+.page-heading > h2 { font-size: 20px; }
+.settings { display: grid; gap: 12px; font-size: 13px; }
+.settings label:not(.check) { display: grid; gap: 5px; margin: 0; color: var(--muted); }
+.settings select { width: 100%; }
+.settings > button { justify-self: start; }
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.subsection { border-top: 1px solid var(--line); }
+.check { display: flex; align-items: center; gap: 8px; margin: 0; }
+input[type="checkbox"] { accent-color: var(--accent); }
+#gridCount { margin: 0; padding: 10px 14px; font-size: 13px; border-top: 1px solid var(--line); }
+.notice { color: var(--amber); }
+.grid-layout { grid-template-columns: minmax(215px, .64fr) minmax(0, 1.22fr) minmax(290px, .92fr); }
+.grid-layout > * { min-width: 0; }
+.diagram-panel .check, #sequenceCount { font-size: 12px; }
+.diagram-surface { position: relative; height: clamp(320px, 48vh, 600px); background: var(--ink); }
+#gridDiagram { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#gridDiagram:active { cursor: grabbing; }
+#diagramEmpty { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; margin: 0; text-align: center; pointer-events: none; }
+#diagramEmpty[hidden] { display: none; }
+.diagram-toolbar, .range-tools, .sequence-tools { padding: 10px 14px; }
+.diagram-toolbar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+.diagram-toolbar .actions, .sequence-tools .actions { display: flex; margin: 0; gap: 4px; }
+.diagram-toolbar button, .sequence-tools button { min-width: 30px; }
+.range-tools { display: flex; align-items: end; gap: 10px; }
+.range-tools label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+.range-tools input { width: 8ch; min-width: 0; font-variant-numeric: tabular-nums; }
+.range-tools button { margin-left: auto; }
+#sequence { height: clamp(260px, 48vh, 600px); border-block: 1px solid var(--line); }
+#sequence .ag-header-cell, #sequence .ag-cell { padding-inline: 6px; }
+#sequence .grip-cell { padding-inline: 3px; }
+#sequence .ag-row-drag { margin-inline: 0; }
+#sequence input[type="checkbox"] { vertical-align: middle; margin: 0; }
+#sequence .position-cell { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sequence-title { display: flex; align-items: center; gap: 8px; height: 100%; }
+.sequence-title i { flex: none; width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--muted); }
+.sequence-title span { overflow: hidden; text-overflow: ellipsis; }
+#sequence .tile-excluded .sequence-title { color: var(--muted); }
+.sequence-tools p { font-size: 12px; margin: 8px 0 0; }
+@media (min-width: 791px) and (max-width: 1110px) {
+  .grid-layout { grid-template-columns: minmax(218px, .65fr) minmax(0, 1.4fr); }
+  .grid-layout > :first-child { grid-row: span 2; }
+  .diagram-surface { height: 300px; }
+}
+.facts { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 16px; font-size: 13px; }
+.facts > * { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+#jobFacts { margin-bottom: 16px; }
+#previewStage { height: clamp(350px, 63vh, 780px); }
+#overviewSelectionTools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+#overviewSelectionTools .actions { margin: 0; }
+#overviewSelectionTools[hidden], #overviewPickLayer[hidden], #overviewMarquee[hidden] { display: none; }
+#selectOverview[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+#overviewPickLayer { position: absolute; inset: 0; cursor: crosshair; touch-action: none; }
+#overviewPickLayer:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#overviewMarquee { position: absolute; pointer-events: none; border: 1px dashed white; background: rgb(255 89 102 / 18%); }
+#previewStage .tile-outline.picked { border: 2px solid var(--accent); background: rgb(255 89 102 / 25%); }
+#previewStage .tile-outline.picked span { background: var(--accent); color: var(--accent-ink); }
+#previewStage .tile-outline.picked span::before { content: "✓ "; }
+#previewStage .tile-outline.key-tile { outline: 2px dashed white; outline-offset: -4px; }
+.tile-outline { border: 1px solid rgba(255, 209, 107, .85); pointer-events: none; }
+.tile-outline span { display: inline-block; background: #152023; color: #ffd16b; padding: 2px 5px; font-size: 12px; }
+.preview-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px;
+  padding: 8px 14px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+.directory-field input { min-width: 0; }
+#result { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; }
+#result progress { width: 100%; accent-color: var(--accent); }
+#result button { justify-self: start; }
+#channelColors { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0 0; padding: 0; list-style: none; }
+#channelColors li { display: flex; align-items: center; gap: 6px; }
+#channelColors li span { width: 12px; height: 12px; border: 1px solid var(--muted); }
+#runMessage, #importStatus { white-space: pre-line; overflow-wrap: anywhere; }
+#runHint:empty, #importStatus:empty { display: none; }
+.setup-heading .actions, #sequence .actions { margin: 0; gap: 4px; }
+.page-heading .tool-icon { vertical-align: middle; }
+@media (max-width: 790px) {
+  .grid-layout, .preview-layout { grid-template-columns: minmax(0, 1fr); }
+  .preview-layout > :last-child { grid-row: 1; }
+  #previewStage { height: 55vh; min-height: 300px; }
+  #sequence { height: 320px; }
+  .diagram-panel { grid-row: 1; }
+  .diagram-surface { height: 300px; }
+}

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>ImageStitchToolkit</title>
+    <link rel="icon" type="image/x-icon" href="imagestitch.ico">
+    <link rel="stylesheet" href="style.css?v=region1">
+    <link rel="stylesheet" href="experiment.css?v=import2">
+    <link rel="stylesheet" href="stitch.css?v=region1">
+    <script defer src="vendor/ag-grid-community-36.3.0.min.js"></script>
+    <script defer src="vendor/openseadragon.min.js"></script>
+    <script defer src="components.js?v=region1"></script>
+    <script defer src="shared-storage.js?v=region1"></script>
+    <script defer src="folder-picker.js?v=import2"></script>
+    <script defer src="library.js?v=import2"></script>
+    <script defer src="tile-sequence.js?v=region1"></script>
+    <script defer src="grid-diagram.js?v=region1"></script>
+    <script defer src="overview-selection.js?v=region1"></script>
+    <script defer src="app.js?v=region1"></script>
+  </head>
+  <body>
+    <svg
+      class="icon-defs"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect x="4.5" y="10" width="15" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+      </symbol>
+      <symbol id="icon-unlock" viewBox="0 0 24 24">
+        <rect x="4.5" y="10" width="15" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 7.8-1.2M12 14v3" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+      </symbol>
+      <symbol id="icon-mirror" viewBox="0 0 24 24">
+        <path d="M12 2v3m0 3v3m0 3v3m0 3v2M3 17l5-9v9zm18 0-5-9v9z" />
+      </symbol>
+      <symbol id="icon-forward" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="m9 5 7 7-7 7" />
+      </symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24">
+        <path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7z" />
+      </symbol>
+      <symbol id="icon-folder-open" viewBox="0 0 24 24">
+        <path d="M3 18V5h7l2 3h7v3M3 19l3-8h16l-3 8z" />
+      </symbol>
+      <symbol id="icon-drive" viewBox="0 0 24 24">
+        <path d="m3 14 3-9h12l3 9M3 14h18v5H3zM17 16.5h1" />
+      </symbol>
+      <symbol id="icon-more" viewBox="0 0 24 24">
+        <g fill="currentColor" stroke="none">
+          <circle cx="4" cy="12" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="20" cy="12" r="2" />
+        </g>
+      </symbol>
+      <symbol id="icon-link" viewBox="0 0 24 24">
+        <path
+          d="m10 13 4-4m-4-1 2-2a4 4 0 0 1 6 6l-2 2m-2 2-2 2a4 4 0 0 1-6-6l2-2"
+        />
+      </symbol>
+      <symbol id="icon-grip" viewBox="0 0 24 24">
+        <path
+          d="M8 5h.1M16 5h.1M8 12h.1M16 12h.1M8 19h.1M16 19h.1"
+          stroke-width="4"
+        />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-filter" viewBox="0 0 24 24">
+        <path d="M3 7h8m5 0h5M3 17h3m5 0h10" />
+        <circle cx="13" cy="7" r="2.5" />
+        <circle cx="8" cy="17" r="2.5" />
+      </symbol>
+    </svg>
+    <header class="mast">
+      <div class="brand"><img class="mark" src="imagestitch-logo.png" width="30" height="30" alt=""><h1>ImageStitchToolkit</h1></div>
+      <nav class="workflow-tabs" role="tablist" aria-label="Grid stitching workflow">
+        <button role="tab" id="tab-slides" aria-controls="step-slides" aria-selected="true"><span>1</span> Image import</button>
+        <button role="tab" id="tab-grid" aria-controls="step-grid" aria-selected="false" tabindex="-1"><span>2</span> Grid setup</button>
+        <button role="tab" id="tab-preview" aria-controls="step-preview" aria-selected="false" tabindex="-1"><span>3</span> Preview</button>
+        <button role="tab" id="tab-output" aria-controls="step-output" aria-selected="false" tabindex="-1"><span>4</span> Output &amp; run</button>
+      </nav>
+      <select id="stepPicker" aria-label="Workflow step"></select>
+      <nav class="file-actions" aria-label="Job files">
+        <button id="loadJob" aria-label="Open job">Open<span class="file-kind"> job</span></button>
+        <button id="saveJob" aria-label="Save job" disabled>Save<span class="file-kind"> job</span></button>
+      </nav>
+      <input type="file" accept=".json" id="jobFile" hidden>
+    </header>
+    <main class="workflow">
+      <section
+        id="step-slides"
+        class="workflow-page"
+        role="tabpanel"
+        aria-labelledby="tab-slides"
+      >
+        
+        <div class="import-layout">
+          <section class="setup-panel" aria-labelledby="importHeading">
+            <header class="setup-heading">
+              <h2 id="importHeading">Import images</h2>
+            </header>
+            <section
+              id="libraryImport"
+              aria-label="Import images into the library"
+            >
+              <div id="importChoices">
+                <p class="import-intro">Choose fields of view from one acquisition. Review the files, then choose <strong>Import selected</strong> to add their tiles to the library.</p>
+                <div class="import-sources">
+                  <button id="chooseFiles" aria-describedby="filesHelp">
+                    Choose image files…
+                  </button>
+                  <p id="filesHelp">
+                    Pick individual TIFF, PNG or JPEG tiles, or a multi-series OME-TIFF. Each 2D field of view in the OME-TIFF becomes a tile.
+                  </p>
+                  <button id="chooseTree" aria-describedby="treeHelp">
+                    Scan folder and subfolders…
+                  </button>
+                  <p id="treeHelp">
+                    Find supported images anywhere under one folder. You can uncheck files before importing.
+                  </p>
+                  <button id="chooseFolder" aria-describedby="scannerHelp">
+                    Find scanner slides…
+                  </button>
+                  <div>
+                    <p id="scannerHelp">
+                      Each MRXS scan or 2D VSI scene becomes one grid tile. Search the folder containing the scanner files and keep any companion folders beside them.<span id="scannerUpgrade" hidden>
+                        Relaunch the workstation to enable this picker.</span>
+                    </p>
+                    <details class="scanner-details">
+                      <summary>Scanner format details</summary>
+                      <p>Set the rows, columns and overlap in <strong>Grid setup</strong>. To stitch the scanner’s original fields of view, import the field images separately or as individual OME-TIFF series.</p>
+                      <p>MRXS supports brightfield RGB and up to three 8-bit fluorescence channels in a single image group. For other fluorescence layouts, use a channel-preserving OME-TIFF.</p>
+                    </details>
+                  </div>
+                </div>
+                <details id="pathEntry">
+                  <summary>Paste file or folder paths</summary>
+                  <label for="sourcePaths">Enter one workstation path per line. Folder paths include all subfolders.</label>
+                  <textarea id="sourcePaths" rows="3"></textarea>
+                  <button id="addPaths">Review paths</button>
+                </details>
+                <div id="importStorageSlot">
+                  <section id="sharedStorage" aria-labelledby="storageTitle" hidden>
+                    <div class="storage-heading">
+                      <h3 id="storageTitle">Shared storage</h3>
+                      <button type="button" id="refreshStorage" aria-label="Refresh drive mappings" title="Check which shared drives are mapped">Refresh</button>
+                    </div>
+                    <p class="storage-help">Choose a drive to browse its folders.</p>
+                    <div id="storageDrives"></div>
+                    <p id="storageNotice" role="status"></p>
+                  </section>
+                </div>
+              </div>
+              <section id="importReview" hidden>
+                <h3 id="importReviewHeading" tabindex="-1">Review files to import</h3>
+                <p class="review-help"><strong>Select shown</strong> and <strong>Clear shown</strong> apply to the visible files. <strong>Import selected</strong> includes all checked files, even when hidden by a filter.</p>
+                <div id="importBrowse"></div>
+                <div class="import-tools">
+                  <input
+                    type="search"
+                    id="importSearch"
+                    aria-label="Search files to import"
+                    placeholder="Search file names or paths"
+                  /><button id="selectShown">Select shown</button
+                  ><button id="clearShown">Clear shown</button>
+                </div>
+                <div id="importFiles" aria-label="Available files"></div>
+                <div class="import-footer">
+                  <span id="importCount" aria-live="polite"></span
+                  ><button id="importSelected" class="primary" disabled>
+                    Import selected
+                  </button>
+                </div>
+              </section>
+              <p id="importStatus" role="status"></p>
+            </section>
+          </section>
+          <div id="importLibrarySlot">
+            <section
+              class="setup-panel"
+              id="libraryPanel"
+              aria-labelledby="libraryHeading"
+            >
+              <header class="setup-heading">
+                <h2 id="libraryHeading">Image library</h2>
+                <span id="libraryCount" class="muted"></span>
+                <button class="primary import-only" data-step="grid">
+                  Set up grid
+                  <svg class="tool-icon" aria-hidden="true">
+                    <use href="#icon-forward" />
+                  </svg>
+                </button>
+              </header>
+              <div id="libraryCollection">
+                <div class="library-tools">
+                  <input
+                    id="librarySearch"
+                    type="search"
+                    aria-label="Search image library"
+                    placeholder="Search images or channels"
+                  />
+                  <button
+                    id="libraryFilterButton"
+                    aria-expanded="false"
+                    aria-controls="libraryFiltersPanel"
+                    title="Filter images"
+                  >
+                    <svg class="tool-icon" aria-hidden="true">
+                      <use href="#icon-filter" /></svg
+                    >Filters
+                  </button>
+                </div>
+                <div id="libraryFiltersPanel" hidden>
+                  <div id="libraryBrowse"></div>
+                  <label class="library-view-label"
+                    >Show
+                    <select id="libraryView">
+                      <option value="all">All library images</option>
+                      <option value="outside">Outside library</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="library-curation">
+                  <span id="librarySelection" class="muted"></span>
+                  <div class="actions">
+                    
+                    <button id="curateLibrary" type="button">
+                      Remove from library
+                    </button>
+                  </div>
+                </div>
+                <div
+                  id="libraryGrid"
+                  class="setup-grid"
+                  aria-label="Image library"
+                ></div>
+                <p class="setup-hint" id="libraryHint">
+                  Choose which tiles to stitch in <strong>Grid setup</strong> or <strong>Preview</strong>.
+                  To remove tiles from this library, check their rows and choose <strong>Remove from library</strong>.
+                  Restore them under <strong>Filters → Outside library</strong>.
+                </p>
+                <p
+                  class="library-notice"
+                  id="libraryNotice"
+                  role="status"
+                  hidden
+                ></p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section id="step-grid" class="workflow-page" role="tabpanel" aria-labelledby="tab-grid" hidden>
+        <div class="page-heading"><h2>Grid setup</h2><button class="primary" data-step="preview">Preview layout <svg class="tool-icon" aria-hidden="true"><use href="#icon-forward"/></svg></button></div>
+        <div class="grid-layout">
+          <section class="setup-panel">
+            <header class="setup-heading"><h2>Acquisition grid</h2></header>
+            <div class="panel-body settings">
+              <label>Tile placement <select id="placement"><option value="grid">Acquisition grid</option><option value="stage">OME stage positions</option></select></label>
+              <div id="stageFields" class="settings" hidden>
+                <div class="field-pair">
+                  <label class="check"><input type="checkbox" id="invertX" checked> Invert stage X</label>
+                  <label class="check"><input type="checkbox" id="invertY" checked> Invert stage Y</label>
+                </div>
+                <p class="muted" id="stageHelp"></p>
+              </div>
+              <div id="gridFields" class="settings">
+              <div class="field-pair">
+                <label>Columns <input type="number" id="cols" min="1" step="1" value="2"></label>
+                <label>Rows <input type="number" id="rows" min="1" step="1" value="2"></label>
+              </div>
+              <label>Acquisition order <select id="scan"><option value="snake-rows">Snake by rows</option><option value="rows">Row by row</option><option value="snake-columns">Snake by columns</option><option value="columns">Column by column</option></select></label>
+              <label>First tile <select id="corner"><option value="top-left">Top left</option><option value="top-right">Top right</option><option value="bottom-left">Bottom left</option><option value="bottom-right">Bottom right</option></select></label>
+              <div class="field-pair">
+                <label>X overlap (%) <input type="number" id="overlapX" min="0" max="99.99" step="any" value="15"></label>
+                <label>Y overlap (%) <input type="number" id="overlapY" min="0" max="99.99" step="any" value="15"></label>
+              </div>
+              </div>
+            </div>
+            <header class="setup-heading subsection"><h2>Stitching settings</h2></header>
+            <div class="panel-body settings">
+              <label>Registration <select id="method"><option value="phase">Phase correlation</option><option value="ncc">Normalised cross-correlation</option><option value="grid">Use grid positions</option></select></label>
+              <p id="methodHelp" class="muted"></p>
+              <label>Matching channel <select id="channel"></select></label>
+              <label>Overlap fusion <select id="fusion"><option value="linear">Linear blending</option><option value="average">Average</option><option value="maximum">Maximum intensity</option><option value="overwrite">Last tile wins</option></select></label>
+            </div>
+          </section>
+          <section class="setup-panel diagram-panel" aria-labelledby="diagramTitle">
+            <header class="setup-heading"><h2 id="diagramTitle">Grid arrangement</h2><label class="check"><input id="diagramArrows" type="checkbox" checked> Arrows</label></header>
+            <div class="diagram-surface">
+              <canvas id="gridDiagram" role="img" tabindex="0" aria-labelledby="diagramTitle diagramSummary" aria-description="Arrows follow the sequence. Click a tile to locate its row. When zoomed in, drag or use the arrow keys to pan."></canvas>
+              <p id="diagramEmpty" class="muted" hidden></p>
+            </div>
+            <div class="diagram-toolbar"><span id="diagramSummary"></span>
+              <div class="actions"><button id="diagramOut" aria-label="Zoom out of arrangement">−</button><button id="diagramFit">Fit</button><button id="diagramIn" aria-label="Zoom into arrangement">+</button></div>
+            </div>
+            <p id="gridCount" role="status"></p>
+          </section>
+          <section class="setup-panel sequence-panel" aria-labelledby="sequenceTitle">
+            <header class="setup-heading"><h2 id="sequenceTitle">Tile sequence</h2><span class="muted" id="sequenceCount"></span></header>
+            <div class="range-tools">
+              <label>Start <input id="rangeStart" type="number" min="1" step="1" aria-label="Start position"></label>
+              <label>End <input id="rangeEnd" type="number" min="1" step="1" aria-label="End position"></label>
+              <button id="allTiles">Use all</button>
+            </div>
+            <div id="sequence" aria-label="Tile sequence"></div>
+            <div class="sequence-tools">
+              <div class="actions"><button id="startHere">Start here</button><button id="endHere">End here</button><button id="tileUp" aria-label="Move selected tile up" title="Move selected tile up">↑</button><button id="tileDown" aria-label="Move selected tile down" title="Move selected tile down">↓</button></div>
+              <p class="muted" id="sequenceHelp">Drag a grip to reorder. Uncheck a tile to skip it.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="step-preview" class="workflow-page" role="tabpanel" aria-labelledby="tab-preview" hidden>
+        <div class="page-heading"><h2>Layout preview</h2><button data-step="output" class="primary">Output &amp; run <svg class="tool-icon" aria-hidden="true"><use href="#icon-forward"/></svg></button></div>
+        <div class="preview-layout">
+          <section class="setup-panel">
+            <header class="setup-heading"><h2>Tile placement</h2></header>
+            <div class="panel-body settings">
+              <p class="muted">Inspect the tile order and estimated overlap before registration or fusion.</p>
+              <dl class="facts" id="previewFacts"></dl>
+              <label>Preview channel <select id="viewChannel"></select></label>
+              <label class="check"><input type="checkbox" id="outlines" checked> Tile outlines and numbers</label>
+              <button data-step="grid">Edit grid setup</button>
+            </div>
+          </section>
+          <section class="setup-panel">
+            <header class="setup-heading"><h2>Tile overview</h2><div class="actions"><button id="selectOverview" aria-pressed="false" disabled>Select tiles</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="fitView">Fit</button></div></header>
+            <div id="overviewSelectionTools" hidden>
+              <span id="overviewCount" role="status"></span>
+              <div class="actions"><button id="cancelOverview">Cancel</button><button id="applyOverview" class="primary" disabled>Use selection in Grid setup</button></div>
+            </div>
+            <div class="stage" id="previewStage">
+              <div class="viewer" id="tileViewer" aria-label="Tile layout. Drag to pan and scroll to zoom."></div>
+              <div id="overviewPickLayer" role="group" aria-label="Select tiles on the overview" aria-describedby="overviewHint" tabindex="0" hidden><div id="overviewMarquee" hidden></div></div>
+              <div id="previewEmpty" class="welcome"><h4>Waiting for a grid</h4><p id="previewMessage"></p><button id="fixPreview">Grid setup</button></div>
+            </div>
+            <div class="preview-foot"><span id="previewStatus" role="status">Waiting for tiles</span><span id="overviewHint">Drag to pan · Scroll to zoom</span></div>
+          </section>
+        </div>
+      </section>
+      <section id="step-output" class="workflow-page" role="tabpanel" aria-labelledby="tab-output" hidden>
+        <div class="page-heading"><h2>Output &amp; run</h2><button data-step="preview">Review preview</button></div>
+        <div class="grid-layout">
+          <section class="setup-panel"><header class="setup-heading"><h2>Stitching job</h2></header><div class="panel-body"><dl id="jobFacts" class="facts"></dl><button data-step="grid">Edit settings</button></div></section>
+          <section class="setup-panel"><header class="setup-heading"><h2>Write mosaic</h2></header>
+            <div class="panel-body settings">
+              <label for="outputDir">Results folder</label>
+              <div class="directory-field"><input id="outputDir" type="text" spellcheck="false"><button id="browseOutput">Browse…</button></div>
+              <label>Resolution pyramid
+                <select id="pyramid" aria-describedby="pyramidHelp">
+                  <option value="auto" selected>Automatic</option>
+                  <option value="always">Always build a pyramid</option>
+                  <option value="never">Full resolution only</option>
+                </select>
+              </label>
+              <p class="muted" id="pyramidHelp"></p>
+              <div id="channelLegend" hidden><strong>Output channels</strong><ul id="channelColors"></ul></div>
+              <p class="muted">Each run writes a tiled OME-TIFF, tile positions and job settings in a new folder.</p>
+              <div class="actions"><button class="primary" id="runJob">Run stitch</button></div>
+              <p id="runHint" class="muted" role="status"></p>
+              <div id="result" hidden><progress id="runProgress" max="1" aria-label="Stitching progress"></progress><strong id="runTitle"></strong><p id="runMessage" role="status"></p><button id="openResult" hidden>Open result folder</button></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="statusbar"><div class="session-info"><span class="status-dot" aria-hidden="true"></span><span id="sessionMode">Connecting…</span><span class="workspace-name">Grid stitching</span></div><span id="status" role="status"></span><button id="activityDetails" hidden>Run details</button></footer>
+    <dialog id="folderPicker" aria-labelledby="folderPickerTitle" aria-describedby="folderHelp">
+      <form id="folderPickerForm">
+        <header class="folder-heading">
+          <h2 id="folderPickerTitle">Choose a folder</h2>
+          <p id="folderHelp"></p>
+        </header>
+        <div id="folderStorageSlot"></div>
+        <div class="folder-toolbar">
+          <div class="folder-arrows" role="group" aria-label="Folder navigation">
+            <button type="button" id="folderBack" aria-label="Back" title="Back (Alt + Left)"><svg class="tool-icon" aria-hidden="true"><use href="#icon-forward"/></svg></button>
+            <button type="button" id="folderForward" aria-label="Forward" title="Forward (Alt + Right)"><svg class="tool-icon" aria-hidden="true"><use href="#icon-forward"/></svg></button>
+            <button type="button" id="folderUp" aria-label="Up one level" title="Up one level (Alt + Up)"><svg class="tool-icon" aria-hidden="true"><use href="#icon-forward"/></svg></button>
+          </div>
+          <div class="folder-address">
+            <svg class="tool-icon" aria-hidden="true"><use href="#icon-folder"/></svg>
+            <input id="folderPath" aria-label="Folder address" type="text" autocomplete="off" spellcheck="false"
+              placeholder="Type or paste a folder path" />
+            <button type="button" id="folderGo" title="Go to this address" aria-label="Go to this address"><svg class="tool-icon" aria-hidden="true"><use href="#icon-forward"/></svg></button>
+          </div>
+          <button type="button" id="folderDesktop" hidden><svg class="tool-icon" aria-hidden="true"><use href="#icon-folder-open"/></svg> <span></span></button>
+        </div>
+        <div class="folder-browser">
+          <nav class="folder-places" aria-label="Workstation locations">
+            <h3 id="folderPlacesHeading">Locations</h3>
+            <div id="folderPlaces"></div>
+          </nav>
+          <div class="folder-contents">
+            <div class="folder-filter">
+              <svg class="tool-icon" aria-hidden="true"><use href="#icon-filter"/></svg>
+              <input id="folderFilter" type="search" aria-label="Filter folders by name"
+                placeholder="Filter folders by name" aria-controls="folderChildren" autocomplete="off" spellcheck="false" />
+              <button type="button" id="clearFolderFilter" aria-label="Clear folder filter" title="Clear folder filter" hidden>
+                <svg class="tool-icon" aria-hidden="true"><use href="#icon-close"/></svg>
+              </button>
+            </div>
+            <p id="folderEmpty" role="status" hidden>No subfolders here.</p>
+            <div id="folderChildren" role="listbox" aria-label="Subfolders" tabindex="0"></div>
+          </div>
+        </div>
+        <div class="folder-footer">
+          <div class="folder-choice"><span id="folderChoiceLabel">Selected folder</span><strong id="folderSelection"></strong></div>
+          <div class="actions">
+            <button type="button" id="folderCancel">Cancel</button>
+            <button type="submit" id="folderSelect" class="primary">Select folder</button>
+          </div>
+          <p id="folderMessage" role="status"></p>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

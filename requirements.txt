@@ -1,0 +1,10 @@
+numpy>=2,<3
+scipy>=1.13,<2
+opencv-python-headless>=4.10,<5
+pillow>=10
+openslide-python>=1.4,<2
+openslide-bin>=4,<5
+slideio>=2.11,<3
+tifffile>=2025.10.16
+zarr>=3.1,<4
+imagecodecs>=2025.8.2
