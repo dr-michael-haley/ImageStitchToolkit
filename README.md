@@ -12,7 +12,9 @@ cd ImageStitchToolkit
 .\Start-ImageStitchToolkit.cmd
 ```
 
-The first launch creates `.venv` in the installation folder and needs internet access to install dependencies. On later launches, double-click **Start-ImageStitchToolkit.cmd**. It opens the browser interface and runs the Python worker on the same computer. Keep the console open while stitching. Each session uses its own localhost address.
+The first launch creates `.venv` in the installation folder and needs internet access to install dependencies. On later launches, double-click **Start-ImageStitchToolkit.cmd**. It opens the browser interface and runs the Python worker on the same computer. Keep the console open while stitching.
+
+**Run multiple instances.** Double-click the launcher again for each independent job. Each launch opens a browser tab on its own local port, with a separate image library and stitching worker. The port in the tab title matches the address in its console. Opening the same address twice reconnects to the same worker. Instances can stitch at the same time and can use the same output folder because each run creates its own result directory.
 
 Open your acquisition from **Image import**. The default output folder is `ImageStitchToolkit-results` in your Windows user folder. To use a different starting folder and output location, pass your own paths to the launcher.
 
@@ -20,7 +22,7 @@ Open your acquisition from **Image import**. The default output folder is `Image
 .\Start-ImageStitchToolkit.cmd --root "D:\Microscopy\Acquisitions" --output "D:\Microscopy\Results"
 ```
 
-**Update an installation.** Once active stitches finish, close the workstation console. Run `git pull --ff-only` from the installation folder and relaunch. The launcher installs changed requirements on startup.
+**Update an installation.** Once active stitches finish, close all workstation consoles using that installation. Run `git pull --ff-only` from the installation folder and relaunch. The launcher installs changed requirements on startup.
 
 **Local data and results.** Keep acquisitions, saved jobs and results in your study folder. If you prefer to keep them inside the checkout, use `data/` or `Example_data/` for complete acquisitions, including scanner companion folders, and `results/` or `Example_results/` for jobs and output. Git ignores these directories.
 

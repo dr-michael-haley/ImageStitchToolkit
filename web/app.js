@@ -433,6 +433,7 @@ function bind() {
 
 async function start() {
   const workspace = await request("/api/workspace");
+  document.title = `${location.port || "80"} · ImageStitchToolkit`;
   app.autoPyramidEdge = workspace.autoPyramidEdge;
   Object.assign(app, { token: workspace.token, locations: workspace.locations, canImport: true,
     importReview: true, scopedImport: true, folderBrowser: true, fileBrowser: workspace.fileBrowser, desktopFolderPicker: workspace.desktopFolderPicker,

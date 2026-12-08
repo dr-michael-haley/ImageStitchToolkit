@@ -359,7 +359,7 @@ def main():
             flush=True,
         )
         if args.open:
-            webbrowser.open(url)
+            webbrowser.open_new_tab(url)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
