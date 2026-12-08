@@ -30,6 +30,9 @@ ImageStitchToolkit-results/
 *.[jJ][pP][gG]
 *.[jJ][pP][eE][gG]
 
+# Bundled stitching example
+!/examples/puppy-grid.ome.tiff
+
 # Keep artwork and documentation images available for publication
 !/web/**/*.[pP][nN][gG]
 !/web/**/*.[jJ][pP][gG]

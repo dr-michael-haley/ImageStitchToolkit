@@ -22,7 +22,15 @@ Open your acquisition from **Image import**. The default output folder is `Image
 
 **Update an installation.** Once active stitches finish, close the workstation console. Run `git pull --ff-only` from the installation folder and relaunch. The launcher installs changed requirements on startup.
 
-**Local data and results.** Keep acquisitions, saved jobs and results in your study folder. If you prefer to keep them inside the checkout, use `data/` or `Example_data/` for complete acquisitions, including scanner companion folders, and `results/` or `Example_results/` for jobs and output. Git ignores these directories. Each workstation supplies its own images.
+**Local data and results.** Keep acquisitions, saved jobs and results in your study folder. If you prefer to keep them inside the checkout, use `data/` or `Example_data/` for complete acquisitions, including scanner companion folders, and `results/` or `Example_results/` for jobs and output. Git ignores these directories.
+
+## Try the bundled puppy dataset
+
+1. In **Image import**, choose [puppy-grid.ome.tiff](examples/puppy-grid.ome.tiff) and click **Import selected**. The file contains nine 8-bit grayscale tiles, one per OME series.
+2. In **Grid setup**, keep **OME stage positions** with both stage axes inverted. Open **Preview** to see the puppy assembled. The example uses simulated stage coordinates and a scale of 1 µm per pixel for placement.
+3. In **Output & run**, choose a results folder and click **Run stitch**. With all nine tiles, the output reproduces the original 500 × 603-pixel image.
+
+To try manual placement, choose **Acquisition grid** with **3 columns**, **3 rows**, **Snake by rows** and **Top left**. Each tile is 200 × 233 pixels. Set **X overlap** to **25%** (50 pixels) and **Y overlap** to **20.6%** (48 pixels).
 
 ## Stitch an acquisition
 
