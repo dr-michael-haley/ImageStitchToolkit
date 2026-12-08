@@ -2,23 +2,27 @@
 
 Set up a 2D tile acquisition in a browser, inspect its layout, and write a stitched OME-TIFF on the workstation. Inputs can be separate tile images or a single OME-TIFF containing one image series per tile. The browser sends settings and requests small display images. The Python worker reads the original pixels directly from disk.
 
-## Start the workstation
+## Install on a Windows workstation
 
-On Windows, double-click **Start-ImageStitchToolkit.cmd**. First launch requires uv or 64-bit Python 3.12 with the Windows Python launcher, and an internet connection for installing packages. Each launch opens a separate loopback workstation on an available port. Keep its console open until the run finishes.
-
-For a terminal launch with uv:
+Install Git and either uv or 64-bit Python 3.12 with the Windows Python launcher. Choose a writable installation folder. In PowerShell, replace `<repository-url>` with the clone URL from the GitHub repository.
 
 ```powershell
-uv venv --python 3.12 .venv
-uv pip install --python .venv/Scripts/python.exe -r requirements.txt
-.venv/Scripts/python.exe stitch.py serve --open
+git clone "<repository-url>" ImageStitchToolkit
+cd ImageStitchToolkit
+.\Start-ImageStitchToolkit.cmd
 ```
 
-`serve` also accepts `--root`, `--output` and `--port`. For example, use the following command from this checkout to start in the sample directory.
+The first launch creates `.venv` in the installation folder and needs internet access to install dependencies. On later launches, double-click **Start-ImageStitchToolkit.cmd**. It opens the browser interface and runs the Python worker on the same computer. Keep the console open while stitching. Each session uses its own localhost address.
+
+Open your acquisition from **Image import**. The default output folder is `ImageStitchToolkit-results` in your Windows user folder. To use a different starting folder and output location, pass your own paths to the launcher.
 
 ```powershell
-.venv/Scripts/python.exe stitch.py serve --open --root Example_data --output Example_results
+.\Start-ImageStitchToolkit.cmd --root "D:\Microscopy\Acquisitions" --output "D:\Microscopy\Results"
 ```
+
+**Update an installation.** Once active stitches finish, close the workstation console. Run `git pull --ff-only` from the installation folder and relaunch. The launcher installs changed requirements on startup.
+
+**Local data and results.** Keep acquisitions, saved jobs and results in your study folder. If you prefer to keep them inside the checkout, use `data/` or `Example_data/` for complete acquisitions, including scanner companion folders, and `results/` or `Example_results/` for jobs and output. Git ignores these directories. Each workstation supplies its own images.
 
 ## Stitch an acquisition
 
@@ -40,14 +44,6 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 An MRXS file contributes its main scan as one grid tile. A VSI file contributes one tile per supported 2D scene (one Z plane and one time point). To stitch the scanner’s original fields of view individually, supply separate field images or an OME-TIFF with one 2D series per field. For MRXS or VSI tiles, choose **Acquisition grid** and enter their arrangement and overlap. Tiles in one job need matching dimensions, pixel type, channels and pixel calibration.
 
 The MRXS reader supports brightfield RGB and 8-bit fluorescence with up to three identifiable channels packed in a single image group. For other fluorescence layouts or higher bit depths, export a channel-preserving OME-TIFF from the scanner.
-
-## Try the supplied OME-TIFFs
-
-Choose **KL16_1_001.ome.tif** by itself. It contains 110 tile series across 11 columns and 10 rows. Each tile is 2,048 × 2,048 pixels, with Cy3, DAPI and Cy5 channels. Pixel size is 0.646 µm along both axes. Stage position units are omitted in the source. Interpreting them as micrometres gives approximately 10% tile overlap.
-
-For this acquisition, use **OME stage positions**, with **Invert stage X** and **Invert stage Y** enabled. The first tile appears at the top right. The nominal preview spans 20,481 × 18,636 pixels. Both inversions are the stage-mode starting settings. Other microscopes can have different conventions. Confirm orientation in Preview. **DAPI** is selected for matching when present.
-
-**KL16_1_002.ome.tif** contains a separate 14 × 11 acquisition with 154 tiles. **KL16_1.ome.tif** contains a partial acquisition. Its seventeenth series lacks a TIFF plane. The importer reports that series and offers the 16 complete tiles. Select one acquisition per job.
 
 ## Registration and fusion
 
@@ -83,6 +79,8 @@ The exporter streams 256 × 256 output blocks to a tiled, losslessly compressed 
 Image import and review, AG Grid styling, the shared-storage browser, native folder picker, workflow tabs, status bar, OpenSeadragon viewer library and Python source readers reuse code from ImageAlignToolkit. The project includes the components and their vendor notices so both workstations can run independently. The tile placement, registration and fusion worker is implemented in Python. The ImageJ documentation describes the grid, overlap and fusion workflows that informed these controls. [Grid/Collection Stitching](https://imagej.net/plugins/grid-collection-stitching) · [Image Stitching](https://imagej.net/plugins/image-stitching)
 
 ## Verification
+
+After the first launch, run the following from the installation folder to check the worker. The tests create their own small acquisitions in a temporary directory.
 
 ```powershell
 .venv/Scripts/python.exe -m unittest -v test_stitching

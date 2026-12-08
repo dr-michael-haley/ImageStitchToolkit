@@ -1,6 +1,47 @@
+# Workstation environments, Python caches and local tooling
 .venv/
 __pycache__/
 *.py[cod]
 .ruff_cache/
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+.env
+.env.local
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local acquisitions and results, including scanner companion folders
 /Example_data/
 /Example_results/
+/data/
+/results/
+ImageStitchToolkit-results/
+
+# Microscopy files placed elsewhere in the checkout
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[mM][rR][xX][sS]
+*.[vV][sS][iI]
+*.[eE][tT][sS]
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+
+# Keep artwork and documentation images available for publication
+!/web/**/*.[pP][nN][gG]
+!/web/**/*.[jJ][pP][gG]
+!/web/**/*.[jJ][pP][eE][gG]
+!/docs/**/*.[pP][nN][gG]
+!/docs/**/*.[jJ][pP][gG]
+!/docs/**/*.[jJ][pP][eE][gG]
+
+# Worker run directories (grid- followed by 12 hex digits) and partial writes
+grid-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]/
+.stitch-*/
+
+# Browser-exported jobs contain local source paths
+grid-job.json
+grid-job (*).json
