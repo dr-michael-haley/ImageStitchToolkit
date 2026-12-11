@@ -9,6 +9,7 @@ __pycache__/
 .idea/
 .env
 .env.local
+/storage-drives.local.json
 Thumbs.db
 Desktop.ini
 .DS_Store

@@ -2,6 +2,7 @@
 
 let facilityDrives = [];
 let driveCheck = 0;
+const browsableDriveStatuses = new Set(["mapped", "available", "disconnected"]);
 
 function placeSharedStorage(slot, openFolder) {
   $(slot).append($("sharedStorage"));
@@ -29,7 +30,7 @@ function initSharedStorage(enabled) {
 
 function hidePinnedDriveDuplicates() {
   const pinned = new Set(facilityDrives
-    .filter(drive => drive.status === "mapped" || drive.status === "disconnected")
+    .filter(drive => browsableDriveStatuses.has(drive.status))
     .map(drive => drive.path.toLowerCase()));
   for (const button of $("folderPlaces").querySelectorAll("button[data-root]")) {
     button.hidden = pinned.has(button.dataset.root.toLowerCase());
@@ -37,13 +38,13 @@ function hidePinnedDriveDuplicates() {
 }
 
 function renderDriveLinks() {
-  const labels = { mapped: "Mapped", unmapped: "Not mapped", disconnected: "Disconnected", unavailable: "Unavailable" };
+  const labels = { mapped: "Mapped", available: "Available", unmapped: "Not mapped", disconnected: "Disconnected", unavailable: "Unavailable" };
   const rows = facilityDrives.map(drive => {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.path = drive.path;
     button.dataset.status = drive.status;
-    button.disabled = drive.status !== "mapped" && drive.status !== "disconnected";
+    button.disabled = !browsableDriveStatuses.has(drive.status);
     const name = document.createElement("strong");
     name.textContent = drive.letter + " " + drive.name;
     const status = document.createElement("span");
@@ -53,6 +54,7 @@ function renderDriveLinks() {
     return button;
   });
   $("storageDrives").replaceChildren(...rows);
+  $("folderPlacesHeading").textContent = rows.length ? "Other locations" : "Locations";
   hidePinnedDriveDuplicates();
 }
 
@@ -60,20 +62,21 @@ async function refreshSharedStorage() {
   const check = ++driveCheck;
   const refresh = $("refreshStorage"), notice = $("storageNotice");
   refresh.disabled = true;
-  if (!facilityDrives.length) notice.textContent = "Checking drive mappings…";
+  if (!facilityDrives.length) notice.textContent = "Checking drive shortcuts…";
   try {
     const { drives } = await request("/api/storage-drives", {});
     if (check !== driveCheck) return;
     facilityDrives = drives;
     renderDriveLinks();
-    notice.textContent = drives.some(drive => drive.status !== "mapped")
-      ? "Use the mapping shortcuts on your Windows desktop after login, then choose Refresh."
-      : "";
-  } catch {
+    if (!drives.length) notice.textContent = "No drive shortcuts configured.";
+    else if (drives.some(drive => !["mapped", "available"].includes(drive.status))) {
+      notice.textContent = "Check unavailable drives in File Explorer, then choose Refresh. If your workstation provides desktop shortcuts to map network drives, you can use those after login.";
+    } else notice.textContent = "";
+  } catch (error) {
     if (check !== driveCheck) return;
-    facilityDrives = facilityDrives.map(drive => ({ ...drive, status: "unavailable" }));
+    facilityDrives = [];
     renderDriveLinks();
-    notice.textContent = "Could not check drive mappings. Choose Refresh to try again.";
+    notice.textContent = `${error.message} Choose Refresh to retry.`;
   } finally {
     if (check === driveCheck) refresh.disabled = false;
   }

@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -17,11 +18,43 @@ TITLES = {
     "output": "Choose the experiment output folder",
 }
 
-FACILITY_DRIVES = (
-    ("X:", "Bioimaging Isilon"),
-    ("H:", "HIVE (downstairs)"),
-    ("W:", "HIVE (upstairs)"),
-)
+DEFAULT_DRIVE_CONFIG = Path(__file__).with_name("storage-drives.json")
+
+
+class DriveConfigError(ValueError):
+    """A workstation's shortcut file could not be used."""
+
+
+def drive_shortcuts():
+    path = DEFAULT_DRIVE_CONFIG.with_suffix(".local.json")
+    try:
+        try:
+            contents = path.read_text(encoding="utf-8-sig")
+        except FileNotFoundError:
+            path = DEFAULT_DRIVE_CONFIG
+            contents = path.read_text(encoding="utf-8-sig")
+        entries = json.loads(contents)
+        if not isinstance(entries, list):
+            raise ValueError("Expected a JSON list of drive shortcuts.")
+        shortcuts = {}
+        for index, entry in enumerate(entries, start=1):
+            if not isinstance(entry, dict):
+                raise ValueError(f"Entry {index} must have a letter and a name.")
+            letter, name = entry.get("letter"), entry.get("name")
+            if not isinstance(letter, str) or not re.fullmatch(r"[A-Za-z]:?", letter.strip()):
+                raise ValueError(f"Entry {index} needs a Windows drive letter such as R:.")
+            letter = letter.strip()[0].upper() + ":"
+            if letter in shortcuts:
+                raise ValueError(f"Entry {index} repeats drive {letter}")
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError(f"Entry {index} needs a display name for {letter}")
+            kind = entry.get("type", "network")
+            if kind not in ("network", "local"):
+                raise ValueError(f"Entry {index} must use type 'network' or 'local'.")
+            shortcuts[letter] = (name.strip(), kind)
+        return shortcuts
+    except (OSError, ValueError) as error:
+        raise DriveConfigError(f"Check {path.name}. {error}") from error
 
 
 def open_output_folder(path):
@@ -44,7 +77,7 @@ def open_output_folder(path):
 
 
 def facility_drives():
-    """Check network mappings in the current Windows logon session by drive letter."""
+    """Report configured shortcuts in order for the current Windows logon session."""
     if sys.platform != "win32":
         return []
     import ctypes
@@ -59,11 +92,15 @@ def facility_drives():
     # ERROR_MORE_DATA also confirms a mapping. The remote name is not needed.
     statuses = {0: "mapped", 234: "mapped", 2250: "unmapped", 1201: "disconnected"}
     drives = []
-    for letter, name in FACILITY_DRIVES:
-        size = wintypes.DWORD(len(remote))
-        code = connection(letter, remote, ctypes.byref(size))
-        status = statuses.get(code, "unavailable")
-        drives.append(dict(letter=letter, name=name, path=letter + "\\", status=status))
+    for letter, (name, kind) in drive_shortcuts().items():
+        path = letter + "\\"
+        if kind == "local":
+            status = "available" if os.path.isdir(path) else "unavailable"
+        else:
+            size = wintypes.DWORD(len(remote))
+            code = connection(letter, remote, ctypes.byref(size))
+            status = statuses.get(code, "unavailable")
+        drives.append(dict(letter=letter, name=name, path=path, status=status))
     return drives
 
 
@@ -201,6 +238,11 @@ def choose(mode, folder, *, browser_title=""):
             / "System32/WindowsPowerShell/v1.0/powershell.exe"
         )
         try:
+            try:
+                shortcuts = facility_drives()
+            except DriveConfigError:
+                # Shared storage displays the error. The native picker can still open.
+                shortcuts = []
             return dialog_result(
                 [
                     str(powershell),
@@ -217,8 +259,8 @@ def choose(mode, folder, *, browser_title=""):
                     "IAT_PICK_TITLE": title,
                     "IAT_PICK_BROWSER": browser_title,
                     "IAT_PICK_DRIVES": ";".join(
-                        drive["path"] for drive in facility_drives()
-                        if drive["status"] == "mapped"
+                        drive["path"] for drive in shortcuts
+                        if drive["status"] in ("mapped", "available")
                     ),
                     "IAT_PICK_HELPER": str(
                         Path(__file__).resolve().with_name("ExplorerFolderPicker.cs")

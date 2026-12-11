@@ -46,7 +46,7 @@ async function pickWorkstationPath(purpose, initial = "") {
   filter.value = "";
   filter.disabled = true;
   $("clearFolderFilter").hidden = true;
-  $("folderPlacesHeading").textContent = $("sharedStorage").hidden ? "Locations" : "Other locations";
+  $("folderPlacesHeading").textContent = facilityDrives.length ? "Other locations" : "Locations";
   $("folderPlaces").replaceChildren();
   children.replaceChildren();
   children.removeAttribute("aria-activedescendant");

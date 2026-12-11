@@ -718,7 +718,8 @@ dialog::backdrop {
 #storageDrives strong { font-size: 13px; overflow-wrap: anywhere; }
 .drive-status { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
 .drive-status::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: #f28f87; }
-[data-status="mapped"] > .drive-status::before { background: #76d99a; }
+[data-status="mapped"] > .drive-status::before,
+[data-status="available"] > .drive-status::before { background: #76d99a; }
 #storageNotice { margin: 7px 0 0; font-size: 13px; color: var(--amber); }
 #storageNotice:empty { display: none; }
 @container (max-width: 470px) {
